@@ -74,7 +74,7 @@ function getStatusMessage(status: string): { title: string; message: string; nex
 }
 
 export async function sendCustomerEmail(data: OrderEmailData, env: EmailEnv): Promise<boolean> {
-  const priceRange = data.estPriceMin === data.estPriceMax ? formatPrice(data.estPriceMin) : formatPrice(data.estPriceMin) + ' - ' + formatPrice(data.estPriceMax);
+  const priceRange = formatPrice(data.estPriceMin) + ' - ' + formatPrice(data.estPriceMax);
   
   const htmlContent = `
 <!DOCTYPE html>
@@ -149,7 +149,7 @@ export async function sendCustomerEmail(data: OrderEmailData, env: EmailEnv): Pr
 }
 
 export async function sendAdminEmail(data: OrderEmailData, adminLink: string, env: EmailEnv): Promise<boolean> {
-  const priceRange = data.estPriceMin === data.estPriceMax ? formatPrice(data.estPriceMin) : formatPrice(data.estPriceMin) + ' - ' + formatPrice(data.estPriceMax);
+  const priceRange = formatPrice(data.estPriceMin) + ' - ' + formatPrice(data.estPriceMax);
   
   const htmlContent = `
 <!DOCTYPE html>

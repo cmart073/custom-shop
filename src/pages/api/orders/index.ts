@@ -48,8 +48,8 @@ const PRICES = {
   strip_redo: 2500,
   grip_customer_supplied: 500,
   grip_supply_install: 700,
-  shipping_irons: 0, // free return shipping
-  shipping_putter: 0, // free return shipping
+  shipping_irons: 2000,
+  shipping_putter: 1500,
 };
 
 function calculatePricing(input: OrderInput): { estPriceMin: number; estPriceMax: number } {
@@ -113,7 +113,7 @@ function calculatePricing(input: OrderInput): { estPriceMin: number; estPriceMax
   const subtotal = basePrice + multiColorAddon + stripRedoAddon + gripCost;
   return {
     estPriceMin: subtotal + shippingEstimate,
-    estPriceMax: subtotal + shippingEstimate,
+    estPriceMax: subtotal + shippingEstimate + 500,
   };
 }
 
@@ -149,7 +149,7 @@ async function sendCustomerEmail(
   shortId: string, fullName: string, email: string, serviceType: string,
   estPriceMin: number, estPriceMax: number, env: any
 ): Promise<boolean> {
-  const priceRange = estPriceMin === estPriceMax ? formatPrice(estPriceMin) : `${formatPrice(estPriceMin)} – ${formatPrice(estPriceMax)}`;
+  const priceRange = `${formatPrice(estPriceMin)} – ${formatPrice(estPriceMax)}`;
   
   const htmlContent = `
 <!DOCTYPE html>
@@ -212,7 +212,7 @@ async function sendAdminEmail(
   shortId: string, fullName: string, email: string, serviceType: string,
   estPriceMin: number, estPriceMax: number, orderId: string, env: any
 ): Promise<boolean> {
-  const priceRange = estPriceMin === estPriceMax ? formatPrice(estPriceMin) : `${formatPrice(estPriceMin)} – ${formatPrice(estPriceMax)}`;
+  const priceRange = `${formatPrice(estPriceMin)} – ${formatPrice(estPriceMax)}`;
   const adminLink = `${env.SITE_URL || 'https://customization.cmart073.com'}/admin/orders/${orderId}`;
   
   const htmlContent = `
