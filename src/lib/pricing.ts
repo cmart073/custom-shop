@@ -35,8 +35,8 @@ const PRICES = {
   strip_redo: 2500,
   grip_customer_supplied: 500, // per grip
   grip_supply_install: 700, // per grip (does not include grip cost)
-  shipping_irons: 0, // free return shipping
-  shipping_putter: 0, // free return shipping
+  shipping_irons: 2000,
+  shipping_putter: 1500,
 } as const;
 
 export function calculatePricing(input: PricingInput): PricingResult {
@@ -115,7 +115,7 @@ export function calculatePricing(input: PricingInput): PricingResult {
   // Min: subtotal + lower shipping estimate
   // Max: subtotal + higher shipping estimate (add $5 buffer)
   const estPriceMin = subtotal + breakdown.shippingEstimate;
-  const estPriceMax = subtotal + breakdown.shippingEstimate; // return shipping is free, so no variance
+  const estPriceMax = subtotal + breakdown.shippingEstimate + 500; // $5 shipping variance
 
   return {
     estPriceMin,
@@ -129,5 +129,5 @@ export function formatPrice(cents: number): string {
 }
 
 export function formatPriceRange(min: number, max: number): string {
-  return min === max ? formatPrice(min) : `${formatPrice(min)} – ${formatPrice(max)}`;
+  return `${formatPrice(min)} – ${formatPrice(max)}`;
 }

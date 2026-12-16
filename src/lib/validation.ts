@@ -241,5 +241,5 @@ export function formatPrice(cents: number): string {
 }
 
 export function formatPriceRange(min: number, max: number): string {
-  return min === max ? formatPrice(min) : `${formatPrice(min)} – ${formatPrice(max)}`;
+  return `${formatPrice(min)} – ${formatPrice(max)}`;
 }

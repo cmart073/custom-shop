@@ -250,7 +250,7 @@ const turnstileSiteKey = import.meta.env.TURNSTILE_SITE_KEY || '0x4AAAAAACMJqLGr
           <div class="price-estimate">
             <div class="price-estimate__label">Estimated Total</div>
             <div class="price-estimate__value" id="price-display">$0</div>
-            <div class="price-estimate__note">Free return shipping included • Final price may vary</div>
+            <div class="price-estimate__note">Includes estimated return shipping • Final price may vary</div>
           </div>
         </div>
 
@@ -329,8 +329,8 @@ const turnstileSiteKey = import.meta.env.TURNSTILE_SITE_KEY || '0x4AAAAAACMJqLGr
     strip_redo: 2500,
     grip_customer: 500,
     grip_supply: 700,
-    shipping_irons: 0, // free return shipping
-    shipping_putter: 0, // free return shipping
+    shipping_irons: 2000,
+    shipping_putter: 1500,
   };
 
   // Turnstile callbacks
@@ -458,9 +458,9 @@ const turnstileSiteKey = import.meta.env.TURNSTILE_SITE_KEY || '0x4AAAAAACMJqLGr
     }
 
     const min = total + shipping;
-    const max = total + shipping; // return shipping is free
+    const max = total + shipping + 500; // $5 variance
 
-    priceDisplay.textContent = min === max ? `$${Math.floor(min / 100)}` : `$${Math.floor(min / 100)} – $${Math.floor(max / 100)}`;
+    priceDisplay.textContent = `$${Math.floor(min / 100)} – $${Math.floor(max / 100)}`;
   }
 
   function handleDragOver(e: DragEvent) {
